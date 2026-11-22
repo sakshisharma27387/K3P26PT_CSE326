@@ -6,13 +6,55 @@
     <title>Document</title>
 </head>
 <body>
-    <h1 id="head1">this is heading 1</h1>
+    <!-- <h1 id="head1">this is heading 1</h1>
     <p class="p1">Para1</p>
     <p class="p1">Para2</p>
-    <p class="p1">Para3</p>
+    <p class="p1">Para3</p> -->
+    <!-- <input type="button" value="Submit" id="btn1"> -->
 
+    <div style="width: 150px; height: 150px; background-color: aqua;" id="div1">This is div</div>
+    <input type="text" name="fname" id="fname" placeholder="Enter name">
+    <p id="para"></p>
 
     <script>
+
+        let d1 = document.getElementById("div1");
+
+        d1.addEventListener("mouseout", ()=>{
+            d1.style.backgroundColor="orange";
+        })
+
+        //Dynamic content generation
+        let fname = document.getElementById("fname");
+        fname.addEventListener("input",(event)=>{
+            document.getElementById("para").textContent=event.target.value;
+        
+        })
+
+        
+
+
+
+
+
+
+
+
+        let btn1 = document.getElementById("btn1");
+        btn1.onclick = function(){
+
+            let a1 = document.getElementById("head1");
+            a1.innerHTML = "<i>Hello</i>";
+            a1.style.color="red";
+            a1.style.backgroundColor="blue";
+
+            let a2 = document.getElementsByClassName("p1");
+            for(i=0; i<a2.length;i++){
+                a2[i].style.color="green";
+            }
+
+        }
+
         let h1 = document.getElementById("head1");
         console.log(h1.textContent);
         h1.onclick=function(){
@@ -24,6 +66,14 @@
 
        let paras =  document.getElementsByTagName("p");
        console.log(para.length);
+
+       let query = document.querySelector(".p1");
+       console.log(query.textContent);
+
+       let query1 = document.querySelectorAll(".p1");
+       console.log(query1.length);
+
+    
 
         
 
