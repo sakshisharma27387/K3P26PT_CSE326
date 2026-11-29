@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" id="myform">
+        <input type="text" name="fname" id="fname"><br><br>
+        <input type="number" name="phone" id="phone"><br><br>
+        <p id="msg"></p>
+        <br>
+        <input type="submit" name="btn1" id="btn1">
+    </form>
+    <p id="clock"></p>
+    <script>
+
+function myTime(){
+    let date = new Date();
+    let clock = document.getElementById("clock");
+    clock.textContent= date.toLocaleString(); 
+
+}
+setInterval(myTime,1000);
+    
+    
+
+
+        let myform = document.getElementById("myform");
+        myform.addEventListener("submit",(event)=>{
+            let fname = document.getElementById("fname").value;
+            let msg = document.getElementById("msg");
+            let phone = document.getElementById("phone").value;
+            let phonepattern = /^\d{10}$/;
+            if(fname==""){
+                event.preventDefault();
+                msg.textContent="Please enter the name";
+                msg.style.color="red";
+            }
+            else if(!(phonepattern.test(phone))){
+                event.preventDefault();
+                msg.textContent="Enter the phone number of 10 digits only";
+                msg.style.color="red";
+            }
+            else{
+                alert("Thank you for submitting");
+            }
+        })
+
+       
+        
+
+    </script>
+</body>
+</html>
