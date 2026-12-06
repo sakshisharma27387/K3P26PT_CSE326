@@ -6,15 +6,40 @@
     <title>Document</title>
 </head>
 <body>
-    <h3>Audio tag</h3>
+    <!-- <h3>Audio tag</h3>
 
     <audio controls autoplay muted loop>
         <source src="/Audio/birds.wav" type="audio/wav">
-    </audio>
+    </audio> -->
 
-    <video controls width="200" height="200" poster="/Images/butterfly.avif">
+    <video controls width="200" height="200" poster="/Images/butterfly.avif"
+     id="myvideo">
         <source src="/Video/city.mp4" type="video/mp4">
     </video>
+
+    <p id="videomsg"></p>
+
+    <script>
+        let myvideo = document.getElementById("myvideo");
+        myvideo.addEventListener("play",()=>{
+            document.getElementById("videomsg").textContent="Video is playing";
+        })
+        myvideo.addEventListener("ended",()=>{
+            document.getElementById("videomsg").textContent="Video is Ended";
+        })
+
+        myvideo.addEventListener("pause",()=>{
+            document.getElementById("videomsg").textContent="Video is Paused";
+        })
+    </script>
+
+
+
+
+
+
+
+
 
     <br>
     <br>
@@ -30,12 +55,12 @@
 
     </svg> -->
 
-   <br>
+   <!-- <br>
     <iframe src="/Lists.html" frameborder="2" height="500"></iframe>
 
     <br>
 
-    <iframe src="https://www.youtube.com/embed/gfv9Sc8CzJY?si=NH2WMJKAx2THgvG8" frameborder="0"></iframe>
+    <iframe src="https://www.youtube.com/embed/gfv9Sc8CzJY?si=NH2WMJKAx2THgvG8" frameborder="0"></iframe> -->
 
 </body>
 </html>
